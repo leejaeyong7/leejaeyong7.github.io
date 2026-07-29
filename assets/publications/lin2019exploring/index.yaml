@@ -9,7 +9,7 @@ venue: ASCE International Conference on Computing in Civil Engineering, 2019
 oral: false
 best: false
 best_final: false
-description: Contruction progress monitoring using CNN based material classifier.
+description: Image-based 3D geometry and appearance reasoning for automated construction progress monitoring.
 
 links:
   - arXiv: 

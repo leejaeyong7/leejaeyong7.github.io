@@ -1,295 +1,255 @@
-<!DOCTYPE HTML>
+<!doctype html>
 <html lang="en">
   <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-
-    <title>Jae Yong Lee</title>
-    
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="author" content="Jae Yong Lee">
     <meta name="description" content="Jae Yong Lee is a research scientist and engineer working on multimodal AI, physical AI, and 3D/4D computer vision.">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <!-- Stylesheets-->
-    <!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous"> -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto&amp;display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Lato&amp;display=swap" rel="stylesheet">
-    <link href="/assets/css/common.css" rel="stylesheet">
-    <link href="/assets/css/profile.css" rel="stylesheet">
-    <link href="/assets/css/publication.css" rel="stylesheet">
-    <link href="/assets/css/experience.css" rel="stylesheet">
+    <title>Jae Yong Lee</title>
+
+    <link rel="icon" href="/favicon.ico">
+    <link rel="stylesheet" href="/assets/css/minimalist.css">
   </head>
   <body>
-    <main>
-      <!-- summary -->
-      <div id="profile-container" class="container">
-        <div id="profile-image-container">
-          <img src="/assets/images/profile.png" alt="Jae Yong Lee"/>
+    <a class="skip-link" href="#content">Skip to content</a>
+
+    <header class="site-header">
+      <a class="site-name" href="#top">Jae Yong Lee</a>
+      <nav aria-label="Primary navigation">
+        <a href="#work">Work</a>
+        <a href="#research">Research</a>
+        <a href="#experience">Experience</a>
+      </nav>
+      <a href="/assets/data/Jae_Yong_Lee_Resume_2026.docx">Résumé</a>
+    </header>
+
+    <main id="content">
+      <section class="intro" id="top">
+        <div class="intro-copy">
+          <p class="kicker">Research Scientist / Engineer at Luma AI</p>
+          <h1>Multimodal AI, physical AI, and reliable spatial intelligence.</h1>
+          <p class="intro-lede">
+            I’m Jae Yong Lee, a research scientist and engineer working across
+            generative models, robotics, and 3D/4D computer vision. I build
+            research systems end to end—from models and data to optimization,
+            product integration, and visualization.
+          </p>
+          <div class="intro-links" aria-label="Profile links">
+            <a href="mailto:leejaeyong7@gmail.com">Email</a>
+            <a href="https://github.com/leejaeyong7">GitHub</a>
+            <a href="https://scholar.google.com/citations?hl=en&amp;user=dvQwJ9EAAAAJ">Google Scholar</a>
+            <a href="https://www.linkedin.com/in/jae-yong-lee-72a8b18a/">LinkedIn</a>
+          </div>
         </div>
-        <h1>Jae Yong Lee</h1>
-        <h3>Research Scientist / Engineer @ <a href="https://www.lumalabs.ai/" style="color: #000;">Luma AI</a></h3>
-        <div class="profile-links">
-          <a href="https://github.com/leejaeyong7" aria-label="GitHub" title="GitHub"><i class="fab fa-github"></i></a> &nbsp; / &nbsp;
-          <a href="https://scholar.google.com/citations?hl=en&amp;user=dvQwJ9EAAAAJ" aria-label="Google Scholar" title="Google Scholar"><i class="fas fa-graduation-cap"></i></a> &nbsp; / &nbsp;
-          <a href="https://www.linkedin.com/in/jae-yong-lee-72a8b18a/" aria-label="LinkedIn" title="LinkedIn"><i class="fab fa-linkedin"></i></a> &nbsp; / &nbsp;
-          <a href="assets/data/Jae_Yong_Lee_Resume_2026.docx" aria-label="Download résumé" title="Download résumé"><i class="fas fa-address-card"></i></a>
+        <img class="profile-image" src="/assets/images/profile.png" alt="Portrait of Jae Yong Lee">
+      </section>
+
+      <section class="section" id="work">
+        <header class="section-title">
+          <p>Selected work</p>
+          <h2>What I’m working on</h2>
+        </header>
+
+        <div class="work-list">
+          <article class="work-item">
+            <p class="work-number">01</p>
+            <div>
+              <p class="work-meta">Luma AI · 2025—Present</p>
+              <h3>Unified multimodal models</h3>
+              <p>
+                Core contributor to Uni-1. I drove post-training data and
+                recipes for multiview rendering, spatial control, and image
+                editing, and built a distributed VLM pipeline that curated
+                97 million candidates into 16 million high-quality SFT rows.
+              </p>
+              <a href="https://lumalabs.ai/uni-1/tech-specs">Uni-1 technical specs ↗</a>
+            </div>
+          </article>
+
+          <article class="work-item">
+            <p class="work-number">02</p>
+            <div>
+              <p class="work-meta">Luma AI · Current research</p>
+              <h3>Real-to-sim and robot calibration</h3>
+              <p>
+                High-fidelity digital twinning for robot-policy evaluation,
+                including scene and object reconstruction, teleoperation
+                transfer, physical-property estimation, and metric calibration
+                across cameras, robot frames, and joint encoders.
+              </p>
+            </div>
+          </article>
+
+          <article class="work-item">
+            <p class="work-number">03</p>
+            <div>
+              <p class="work-meta">Meta Reality Labs · CVPR 2026</p>
+              <h3>Ego-1K</h3>
+              <p>
+                First author of a synchronized egocentric multiview dataset and
+                benchmark with 956 dynamic videos and 514,000 frames captured
+                by a 12+4-camera rig at 60 Hz.
+              </p>
+              <div class="inline-links">
+                <a href="https://arxiv.org/abs/2603.13741">Paper ↗</a>
+                <a href="https://huggingface.co/datasets/facebook/ego-1k">Dataset ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="work-item">
+            <p class="work-number">04</p>
+            <div>
+              <p class="work-meta">Apple · 2024</p>
+              <h3>Persona relighting</h3>
+              <p>
+                Owned the on-device relighting and light-normalization stage
+                used during Persona enrollment on Apple Vision Pro, spanning
+                data, architecture, training, evaluation, optimization, and
+                visionOS integration.
+              </p>
+            </div>
+          </article>
         </div>
-        <p>
-          Hello! I’m Jae Yong Lee, a Research Scientist / Engineer at Luma AI working at the intersection of multimodal generative models, physical AI, and geometric computer vision. I was a core contributor to Uni-1, where I drove post-training data and recipes for multiview rendering, spatial control, and image editing. My current research includes large-scale multimodal data systems, real-to-sim, digital twinning, and robot calibration.
-        </p>
-        <p>
-          Previously, I was a Computer Vision Engineer at Meta Reality Labs, where I led work on large-scale Gaussian-splatting reconstruction, dynamic multiview depth, and synthetic data for spatial models. I am the first author of Ego-1K, a CVPR 2026 dataset and benchmark for egocentric 3D and 4D vision. Before Meta, I shipped an on-device relighting component for Persona at Apple.
-        </p>
-        <p>
-          I received my Ph.D. in Computer Science from UIUC, advised by Professor Derek Hoiem, with a thesis on robust and efficient 3D reconstruction. Across research and industry, I enjoy carrying ideas end to end: models and evaluation, data and distributed systems, runtime optimization, product integration, and interactive visualization. Feel free to reach out if you’re interested in my work.
-        </p>
-      </div>
+      </section>
 
-      <!-- research -->
-      <div id="publication-container" class="container">
-        <h2> Research </h2>
-        <p>
-          My research spans multimodal and physical AI, 3D/4D reconstruction, neural rendering, and efficient spatial representations. Below are selected publications.
-        </p>
-        <table id="publication-list">
-          <tbody>
-          </tbody>
-        </table>
-      </div>
+      <section class="section" id="research">
+        <header class="section-title">
+          <p>Publications</p>
+          <div>
+            <h2>Selected research</h2>
+            <p>
+              Geometric vision, neural rendering, compact scene
+              representations, and egocentric 3D/4D reconstruction.
+            </p>
+          </div>
+        </header>
 
-      <!-- experience -->
-      <div id="experience-container" class="container">
-        <h2> Experience </h2>
-        <table id="experience-list">
-          <tbody>
-            <!-- experience card -->
-            <tr class="experience">
-              <td class="experience-info">
-                <div class="experience-company">Luma AI</div>
-                <ul class="experience-positions">
-                  <li>
-                    <div class="experience-position">Research Scientist/Engineer</div>
-                    <div class="experience-dates">Dec. 2025 - Present</div>
-                  </li>
-                </ul>
-              </td>
-              <!-- experience logo image-->
-              <td class="experience-logo-container">
-                <img src="/assets/images/luma.svg" alt="Luma AI logo" style="max-height: 100px !important;"/>
-              </td>
-            </tr>
-            <!-- experience card -->
-            <tr class="experience">
-              <td class="experience-info">
-                <div class="experience-company">Meta Reality Labs</div>
-                <ul class="experience-positions">
-                  <li>
-                    <div class="experience-position">Computer Vision Engineer, Reality Labs XR Technology</div>
-                    <div class="experience-dates">Nov. 2024 - Dec. 2025</div>
-                  </li>
-                </ul>
-              </td>
-              <!-- experience logo image-->
-              <td class="experience-logo-container">
-                <img src="/assets/images/meta.png" alt="Meta logo"/>
-              </td>
-            </tr>
-            <!-- experience card -->
-            <tr class="experience">
-              <td class="experience-info">
-                <div class="experience-company">Apple</div>
-                <ul class="experience-positions">
-                  <li>
-                    <div class="experience-position">Machine Learning Engineer, Video Computer Vision</div>
-                    <div class="experience-dates">Feb. - Nov. 2024</div>
-                  </li>
-                </ul>
-              </td>
-              <td class="experience-logo-container">
-                <img src="/assets/images/apple.svg" alt="Apple logo"/>
-              </td>
-            </tr>
-            <!-- experience card -->
-            <tr class="experience">
-              <!-- experience information -->
-              <td class="experience-info">
-                <div class="experience-company">Reconstruct Inc.</div>
-                <ul class="experience-positions">
-                  <li>
-                    <div class="experience-position">Computer Vision Engineer</div>
-                    <div class="experience-dates">2020 - 2023</div>
-                  </li>
-                  <li>
-                    <div class="experience-position">Lead Visualization Engineer and Project Manager</div>
-                    <div class="experience-dates">2018 - 2020</div>
-                  </li>
-                  <li>
-                    <div class="experience-position">Early / Founding Engineer</div>
-                    <div class="experience-dates">2015 - 2016</div>
-                  </li>
-                </ul>
-              </td>
+        <div class="publication-list" id="publication-list" aria-live="polite">
+          <p class="loading">Loading publications…</p>
+        </div>
+        <noscript>
+          <p>
+            Browse the complete publication list on
+            <a href="https://scholar.google.com/citations?hl=en&amp;user=dvQwJ9EAAAAJ">Google Scholar</a>.
+          </p>
+        </noscript>
+      </section>
 
-              <!-- experience logo image-->
-              <td class="experience-logo-container">
-                <img src="/assets/images/reconstructinc.png" alt="Reconstruct logo"/>
-              </td>
-            </tr>
-            <tr class="experience">
-              <td class="experience-info">
-                <div class="experience-company">Citi-Polymer</div>
-                <ul class="experience-positions">
-                  <li>
-                    <div class="experience-position">Contract Full-Stack and 3D Computer Vision Engineer</div>
-                    <div class="experience-dates">Feb. 2017 - July 2018</div>
-                  </li>
-                </ul>
-              </td>
-              <td class="experience-logo-container">
-                <img src="/assets/images/company-placeholder.svg" alt="Citi-Polymer logo template"/>
-              </td>
-            </tr>
-            <!-- experience card -->
-            <tr class="experience">
-              <!-- experience information -->
-              <td class="experience-info">
-                <div class="experience-company">Meta Reality Labs Research</div>
-                <ul class="experience-positions">
-                  <li>
-                    <div class="experience-position">Research Scientist Intern</div>
-                    <div class="experience-dates">Summer 2022</div>
-                  </li>
-                </ul>
-              </td>
+      <section class="section" id="experience">
+        <header class="section-title">
+          <p>Background</p>
+          <h2>Experience</h2>
+        </header>
 
-              <!-- experience logo image-->
-              <td class="experience-logo-container">
-                <img src="/assets/images/meta.png" alt="Meta logo"/>
-              </td>
-            </tr>
-            <!-- experience card -->
-            <tr class="experience">
-              <!-- experience information -->
-              <td class="experience-info">
-                <div class="experience-company">Amazon Go</div>
-                <ul class="experience-positions">
-                  <li>
-                    <div class="experience-position">Applied Scientist Intern, Amazon Go</div>
-                    <div class="experience-dates">Summer 2021</div>
-                  </li>
-                </ul>
-              </td>
+        <div class="experience-list">
+          <article class="experience-item">
+            <p class="experience-date">Dec. 2025—Present</p>
+            <div>
+              <h3>Luma AI</h3>
+              <p>Research Scientist / Engineer</p>
+            </div>
+          </article>
+          <article class="experience-item">
+            <p class="experience-date">Nov. 2024—Dec. 2025</p>
+            <div>
+              <h3>Meta Reality Labs</h3>
+              <p>Computer Vision Engineer, Reality Labs XR Technology</p>
+            </div>
+          </article>
+          <article class="experience-item">
+            <p class="experience-date">Feb.—Nov. 2024</p>
+            <div>
+              <h3>Apple</h3>
+              <p>Machine Learning Engineer, Video Computer Vision</p>
+            </div>
+          </article>
+          <article class="experience-item">
+            <p class="experience-date">2018—2024</p>
+            <div>
+              <h3>University of Illinois Urbana-Champaign</h3>
+              <p>Ph.D. in Computer Science · Advisor: Professor Derek Hoiem</p>
+              <p class="experience-note">Thesis: <em>Toward Robust and Efficient 3D Reconstruction</em></p>
+            </div>
+          </article>
+          <article class="experience-item">
+            <p class="experience-date">2015—2023 · intermittent</p>
+            <div>
+              <h3>Reconstruct Inc.</h3>
+              <p>Early / Founding Engineer; Lead Visualization and Computer Vision Engineer</p>
+            </div>
+          </article>
+          <article class="experience-item">
+            <p class="experience-date">2019—2022 · summers</p>
+            <div>
+              <h3>Research internships</h3>
+              <p>Meta Reality Labs Research, Amazon Go, Microsoft HoloLens, and Microsoft Research</p>
+            </div>
+          </article>
+          <article class="experience-item">
+            <p class="experience-date">2017—2018</p>
+            <div>
+              <h3>Citi-Polymer</h3>
+              <p>Contract Full-Stack and 3D Computer Vision Engineer</p>
+            </div>
+          </article>
+        </div>
+      </section>
 
-              <!-- experience logo image-->
-              <td class="experience-logo-container">
-                <img src="/assets/images/amazon.png" alt="Amazon logo"/>
-              </td>
-            </tr>
-            <!-- experience card -->
-            <tr class="experience">
-              <!-- experience information -->
-              <td class="experience-info">
-                <div class="experience-company">Microsoft</div>
-                <ul class="experience-positions">
-                  <li>
-                    <div class="experience-position">Research Intern, HoloLens</div>
-                    <div class="experience-dates">Summer 2020</div>
-                  </li>
-                  <li>
-                    <div class="experience-position">Research Intern, Microsoft Research</div>
-                    <div class="experience-dates">Summer 2019</div>
-                  </li>
-                </ul>
-              </td>
-
-              <!-- experience logo image-->
-              <td class="experience-logo-container">
-                <img src="/assets/images/microsoft.png" alt="Microsoft logo"/>
-              </td>
-            </tr>
-
-          </tbody>
-        </table>
-      </div>
+      <section class="section compact-section">
+        <header class="section-title">
+          <p>Additional</p>
+          <h2>Patents and recognition</h2>
+        </header>
+        <ul class="plain-list">
+          <li>
+            <span>2026</span>
+            <p><a href="https://patents.google.com/patent/US12597201B2/en">U.S. Patent 12,597,201</a> — Interactive measurements using co-registered images and 3D points.</p>
+          </li>
+          <li>
+            <span>2024</span>
+            <p><a href="https://patents.google.com/patent/US12154312B2/en">U.S. Patent 12,154,312</a> — Pixel correspondence via patch-based neighborhood consensus.</p>
+          </li>
+          <li>
+            <span>2022</span>
+            <p>CVPR Best Paper Finalist and Oral presentation for DIVeR.</p>
+          </li>
+        </ul>
+      </section>
     </main>
-    <footer>
-      This page is heavily inspired by <a href="https://jonbarron.info/">Jon Barron's blog</a>.
+
+    <footer class="site-footer">
+      <p>Jae Yong Lee · Bellevue, Washington</p>
+      <p>
+        <a href="mailto:leejaeyong7@gmail.com">leejaeyong7@gmail.com</a>
+      </p>
     </footer>
 
-    <!-- publication card -->
-    <div id="template-container" style="display: none;">
-      <template class="publication-template">
-        <tr class="publication">
-          <!-- publication preview image-->
-          <td class="publication-preview-container">
-            <img src="" alt="">
-          </td>
+    <template id="publication-template">
+      <article class="publication-item">
+        <a class="publication-image-link" href="#">
+          <img class="publication-image" src="" alt="">
+          <span class="image-template-note">Teaser template</span>
+        </a>
+        <div class="publication-copy">
+          <p class="publication-venue"></p>
+          <h3><a class="publication-title" href="#"></a></h3>
+          <p class="publication-authors"></p>
+          <p class="publication-description"></p>
+          <div class="publication-links"></div>
+        </div>
+      </article>
+    </template>
 
-          <!-- publication information -->
-          <td class="publication-info">
-            <div class="publication-title">
-              <a href="#" class="publication-link"></a>
-            </div>
-            <div class="publication-authors">
-            </div>
-            <div class="publication-venue-container">
-              <span class="publication-venue">
-
-              </span>
-              <span class="publication-venue-oral">
-                (Oral)
-              </span>
-              <span class="publication-venue-best">
-                (Best Paper)
-              </span>
-              <span class="publication-venue-best-final">
-                (Best Paper Finalist)
-              </span>
-            </div>
-            <div class="publication-links">
-            </div>
-            <br/>
-            <div class="publication-description">
-            </div>
-          </td>
-        </tr>
-      </template>
-      <template class="experience-template">
-        <!-- experience card -->
-        <tr class="experience">
-          <!-- experience information -->
-          <td class="experience-info">
-            <div class="experience-company">Reconstruct Inc.</div>
-            <ul class="experience-positions">
-              <li>
-                <div class="experience-position">Computer Vision Engineer</div>
-                <div class="experience-dates">2015 - Current</div>
-              </li>
-            </ul>
-          </td>
-
-          <!-- experience logo image-->
-          <td class="experience-logo-container">
-                <img src="/assets/images/reconstructinc.png" alt="Reconstruct logo"/>
-          </td>
-        </tr>
-      </template>
-    </div>
-
-    <!-- scripts -->
-    <!-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script> -->
-    <script src="https://kit.fontawesome.com/d7a05c7be9.js" crossorigin="anonymous"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js" integrity="sha512-CSBhVREyzHAjAFfBlIBakjoRUKp5h7VSweP0InR/pAJyptH7peuhCsqAI/snV+TwZmXZqoUklpXp6R6wMnYf5Q==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script src="assets/js/publications.js"></script>
-    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script src="/assets/js/publications.js"></script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-RRQD7GHTWE"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-RRQD7GHTWE');
+      gtag("js", new Date());
+      gtag("config", "G-RRQD7GHTWE");
     </script>
   </body>
 </html>

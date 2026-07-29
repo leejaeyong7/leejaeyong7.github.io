@@ -9,7 +9,7 @@ venue: arXiv, 2022
 oral: false
 best: false
 best_final: false
-description: Sparse-to-Dense targetting Keypoint (SfM) based sampling
+description: Depth completion designed around sparse keypoint observations such as structure-from-motion samples.
 
 links:
   - arXiv: https://arxiv.org/abs/2212.00987

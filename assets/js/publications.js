@@ -1,84 +1,98 @@
-let publications = [
-    'lee2026ego1k',
-    'lee2024ppng',
-    'wu2024monopatchnerf',
-    'shlapentokhrothman2024rrr',
-    'lee2022deep',
-    'lee2022qff',
-    'wu2022sparse',
-    'wu2022diver',
-    'lee2021patchmatchrl',
-    'lee2021patchmatch',
-    'lin2019exploring',
-    'degol2018feats',
-]
-const publicationContainer = document.querySelector("#publication-list > tbody")
+const publicationIds = [
+  "lee2026ego1k",
+  "lee2024ppng",
+  "wu2024monopatchnerf",
+  "shlapentokhrothman2024rrr",
+  "wu2022diver",
+  "lee2021patchmatchrl",
+  "lee2021patchmatch",
+  "lee2022deep",
+  "lee2022qff",
+  "wu2022sparse",
+  "lin2019exploring",
+  "degol2018feats",
+];
 
-const createPublicationCard = async (publication) => {
-    const bibtex = await (await fetch(`/assets/publications/${publication}/cite.bib`)).text();
-    const rawContents = await (await fetch(`/assets/publications/${publication}/index.yaml`)).text();
-    const contents = jsyaml.load(rawContents);
-    const teaser = `/assets/publications/${publication}/${contents.teaser || 'teaser.png'}`
-    const template = document.querySelector('#template-container > .publication-template');
-    const container = template.content.cloneNode(true);
-    container.tag
+const publicationList = document.querySelector("#publication-list");
+const publicationTemplate = document.querySelector("#publication-template");
 
-    // img
-    const teaserImage = container.querySelector('.publication-preview-container > img');
-    teaserImage.src = teaser;
-    teaserImage.alt = `${contents.title} teaser`;
+const appendLink = (container, label, href, downloadName) => {
+  const link = document.createElement("a");
+  link.href = href;
+  link.textContent = label;
+  if (downloadName) {
+    link.download = downloadName;
+  }
+  container.appendChild(link);
+};
 
-    // title
-    const titleContainer = container.querySelector('.publication-title > a');
-    titleContainer.href = contents.url ? contents.url : '#';
-    titleContainer.innerHTML = contents.title;
+const loadPublication = async (publicationId) => {
+  const response = await fetch(`/assets/publications/${publicationId}/index.yaml`);
+  if (!response.ok) {
+    throw new Error(`Could not load ${publicationId}`);
+  }
 
-    const authorContainer = container.querySelector('.publication-authors');
-    authorContainer.innerHTML = contents.authors.join(', ');
-    const venueContainer = container.querySelector('.publication-venue');
-    venueContainer.innerHTML = contents.venue;
-    const oralSpan = container.querySelector('.publication-venue-oral');
-    oralSpan.style.display = contents.oral ? 'inline-block' : 'none';
-    const bestSpan = container.querySelector('.publication-venue-best');
-    bestSpan.style.display = contents.best ? 'inline-block' : 'none';
-    const bestFinalSpan = container.querySelector('.publication-venue-best-final');
-    bestFinalSpan.style.display = contents.best_final ? 'inline-block' : 'none';
+  const data = jsyaml.load(await response.text());
+  const item = publicationTemplate.content.firstElementChild.cloneNode(true);
+  const teaserFile = data.teaser || "teaser.png";
+  const firstAvailableLink = (data.links || [])
+    .map((linkDefinition) => Object.values(linkDefinition)[0])
+    .find(Boolean);
+  const primaryUrl = data.url || firstAvailableLink || "#research";
 
+  const imageLink = item.querySelector(".publication-image-link");
+  const image = item.querySelector(".publication-image");
+  imageLink.href = primaryUrl;
+  imageLink.classList.toggle("is-template", publicationId === "lee2026ego1k");
+  image.src = `/assets/publications/${publicationId}/${teaserFile}`;
+  image.alt = `${data.title} teaser`;
+  image.addEventListener("error", () => imageLink.classList.add("image-missing"));
 
-    const linkContainer = container.querySelector('.publication-links')
-    contents.links.forEach(linkCont => {
-        const name = Object.keys(linkCont)[0];
-        const link = Object.values(linkCont)[0];
-        if (link) {
-            linkAnchor = document.createElement('a');
-            linkAnchor.href = link;
-            linkAnchor.innerHTML = name;
-            linkContainer.appendChild(linkAnchor);
-            const span = document.createElement('span')
-            span.innerHTML = '&nbsp/&nbsp';
-            linkContainer.appendChild(span)
-        }
-    })
-    bibtexAnchor = document.createElement('a');
-    bibtexAnchor.href = `/assets/publications/${publication}/cite.bib`;
-    bibtexAnchor.download = `${publication}.bib`;
-    bibtexAnchor.innerHTML = 'bibtex';
-    linkContainer.appendChild(bibtexAnchor)
+  item.querySelector(".publication-venue").textContent = [
+    data.venue,
+    data.oral ? "Oral" : "",
+    data.best ? "Best Paper" : "",
+    data.best_final ? "Best Paper Finalist" : "",
+  ].filter(Boolean).join(" · ");
 
-    const descContainer = container.querySelector('.publication-description')
-    descContainer.innerHTML = contents.description
+  const title = item.querySelector(".publication-title");
+  title.href = primaryUrl;
+  title.textContent = data.title;
 
-    return container;
-}
+  item.querySelector(".publication-authors").innerHTML = data.authors
+    .join(", ")
+    .replaceAll("Jae Yong Lee", "<strong>Jae Yong Lee</strong>");
+  item.querySelector(".publication-description").textContent = data.description;
 
-const fetchAllPublications = async () => {
-    // setup loading icon
+  const links = item.querySelector(".publication-links");
+  (data.links || []).forEach((linkDefinition) => {
+    const [label, href] = Object.entries(linkDefinition)[0];
+    if (href) {
+      appendLink(links, label, href);
+    }
+  });
+  appendLink(
+    links,
+    "bibtex",
+    `/assets/publications/${publicationId}/cite.bib`,
+    `${publicationId}.bib`,
+  );
 
-    const cards = await Promise.all(publications.map(async publication => {
-        return await createPublicationCard(publication);
-    }));
+  return item;
+};
 
-    cards.forEach(card => publicationContainer.appendChild(card));
-    // remove loading icon
-}
-fetchAllPublications()
+const renderPublications = async () => {
+  try {
+    const publications = await Promise.all(publicationIds.map(loadPublication));
+    publicationList.replaceChildren(...publications);
+  } catch (error) {
+    publicationList.innerHTML = `
+      <p class="loading">
+        The publication list could not load. Visit
+        <a href="https://scholar.google.com/citations?hl=en&amp;user=dvQwJ9EAAAAJ">Google Scholar</a>.
+      </p>
+    `;
+  }
+};
+
+renderPublications();

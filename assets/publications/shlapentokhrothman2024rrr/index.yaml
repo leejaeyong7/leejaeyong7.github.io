@@ -16,7 +16,7 @@ venue: CVPR, 2024
 oral: false
 best: false
 best_final: false
-description: Various experiments related to region-pooled features.
+description: A systematic revisit of region-based representations and region-pooled visual features.
 
 
 links:

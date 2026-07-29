@@ -11,7 +11,7 @@ venue: arXiv, 2022
 oral: false
 best: false
 best_final: false
-description: Novel neural scene representation for speeding up optimization with minimum cost
+description: A compact neural-field representation using quantized Fourier features for efficient optimization.
 
 
 links:

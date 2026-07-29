@@ -11,7 +11,7 @@ venue: 3DV, 2025
 oral: false
 best: false
 best_final: false
-description: Using patch-based monocular guidance to improve neural radiance fields.
+description: Improving sparse-view NeRF geometry with patch-based monocular guidance.
 
 
 links:

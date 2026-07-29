@@ -3,15 +3,15 @@ authors:
 - <a href="http://josephdegol.com">Joseph Degol</a>
 - Jae Yong Lee
 - <a href="https://rajbirkataria.com/">Rajbir Kataria</a>
-- <a href="https://danielyuan.me/"/>Daniel Yuan</a>
-- <a href="https://bretl.csl.illinois.edu"/>Timothy Bretl</a>
-- <a href="https://dhoiem.cs.illinois.edu"/>Derek Hoiem</a>
+- <a href="https://danielyuan.me/">Daniel Yuan</a>
+- <a href="https://bretl.csl.illinois.edu">Timothy Bretl</a>
+- <a href="https://dhoiem.cs.illinois.edu">Derek Hoiem</a>
 
 venue: 3DV, 2018
 oral: false
 best: false
 best_final: false
-description: Synthetic feature point generation for feature matching simulation.
+description: Synthetic feature-track generation for evaluating structure-from-motion systems.
 
 links:
   - arXiv: 

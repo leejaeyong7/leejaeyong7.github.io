@@ -1,4 +1,4 @@
-title: "Plenoptic PNG: Real-time Neural Radiance Fields in 150KB"
+title: "Plenoptic PNG: Real-Time Neural Radiance Fields in 150 KB"
 authors:
 - Jae Yong Lee
 - <a href="https://yuqunw.github.io/">Yuqun Wu</a>
@@ -11,7 +11,7 @@ venue: 3DV, 2025
 oral: false
 best: false
 best_final: false
-description: Ultra-lightweight and efficient neural radiance fields for real-time rendering.
+description: An approximately 150 KB neural radiance-field representation that renders in real time through a conventional graphics pipeline.
 
 
 links:

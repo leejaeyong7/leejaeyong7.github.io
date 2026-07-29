@@ -1,4 +1,4 @@
-title: "DIVeR: Real-time and Accurate Neural Radiance Fields with Deterministic Integration for Volume Rendering"
+title: "DIVeR: Real-Time and Accurate Neural Radiance Fields with Deterministic Integration for Volume Rendering"
 authors:
 - <a href="https://lwwu2.github.io/">Liwen Wu</a>
 - Jae Yong Lee
@@ -11,7 +11,7 @@ venue: CVPR, 2022
 oral: true
 best: false
 best_final: true
-description: Real-Time NeRF with deterministic feature integration
+description: Fast and accurate neural radiance fields through deterministic integration for volume rendering.
 
 links:
   - arXiv: https://arxiv.org/abs/2111.10427

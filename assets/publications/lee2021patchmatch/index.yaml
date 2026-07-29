@@ -3,14 +3,14 @@ authors:
 - Jae Yong Lee
 - <a href="http://josephdegol.com">Joseph Degol</a>
 - <a href="http://vfragoso.com/">Victor Fragoso</a>
-- <a href="https://www.microsoft.com/en-us/research/people/sudipsin/">Supdta Sinha</a>
+- <a href="https://www.microsoft.com/en-us/research/people/sudipsin/">Sudipta N. Sinha</a>
 
 url: https://github.com/leejaeyong7/patch-match-consensus
 venue: CVPR, 2021
 oral: false
 best: false
 best_final: false
-description: Accelerating Neighborhood-Consensus based Matching using PatchMatch algorithm.
+description: Efficient semantic correspondence through PatchMatch-based neighborhood consensus over local 4D correlation structure.
 
 links:
   - arXiv: 

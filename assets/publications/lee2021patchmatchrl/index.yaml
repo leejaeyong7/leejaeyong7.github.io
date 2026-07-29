@@ -10,7 +10,7 @@ venue: ICCV, 2021
 oral: true
 best: false
 best_final: false
-description: Training PatchMatch end-to-end using Reinforcement Learning
+description: Deep multiview stereo that jointly reasons about pixelwise depth, surface normals, and visibility with PatchMatch-style inference.
 
 links:
   - arXiv: 
