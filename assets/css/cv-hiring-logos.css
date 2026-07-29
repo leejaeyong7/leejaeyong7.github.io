@@ -1,0 +1,121 @@
+.company-logo {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 22px;
+  object-fit: contain;
+  object-position: left center;
+  filter: grayscale(1);
+  opacity: 0.78;
+}
+
+.logo-luma {
+  width: 34px;
+  height: 34px;
+}
+
+.logo-meta {
+  width: 24px;
+  height: 24px;
+}
+
+.logo-apple {
+  width: 17px;
+  height: 21px;
+}
+
+.logo-reconstruct {
+  width: 112px;
+  height: auto;
+}
+
+.logo-amazon {
+  width: 76px;
+  height: auto;
+}
+
+.logo-microsoft {
+  width: 93px;
+  height: auto;
+}
+
+.fact-logo-list,
+.company-context,
+.internship-logo-list,
+.experience-brand {
+  display: flex;
+  align-items: center;
+}
+
+.profile-facts .fact-logo-list {
+  gap: 15px;
+  min-height: 29px;
+  margin-top: 4px;
+}
+
+.profile-facts .fact-logo-list .logo-luma {
+  width: 30px;
+  height: 30px;
+}
+
+.company-context {
+  gap: 9px;
+  min-height: 25px;
+}
+
+.company-context .company-logo {
+  flex: 0 0 auto;
+}
+
+.company-context .logo-luma {
+  width: 31px;
+  height: 31px;
+}
+
+.company-context .logo-reconstruct {
+  width: 104px;
+}
+
+.company-context span {
+  padding-left: 9px;
+  border-left: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.experience-list .experience-brand {
+  min-height: 27px;
+  margin: 0 0 4px;
+}
+
+.experience-brand .logo-luma {
+  width: 34px;
+  height: 34px;
+}
+
+.experience-brand .logo-meta {
+  width: 26px;
+  height: 26px;
+}
+
+.experience-brand .logo-apple {
+  width: 19px;
+  height: 24px;
+}
+
+.internship-logo-list {
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  min-height: 30px;
+  margin-top: 7px;
+}
+
+.internship-logo-list .logo-meta {
+  width: 25px;
+  height: 25px;
+}
+
+@media (max-width: 680px) {
+  .company-context {
+    margin-bottom: 1px;
+  }
+}
