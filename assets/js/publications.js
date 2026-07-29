@@ -2,15 +2,9 @@ const publicationIds = [
   "lee2026ego1k",
   "lee2024ppng",
   "wu2024monopatchnerf",
-  "shlapentokhrothman2024rrr",
   "wu2022diver",
   "lee2021patchmatchrl",
   "lee2021patchmatch",
-  "lee2022deep",
-  "lee2022qff",
-  "wu2022sparse",
-  "lin2019exploring",
-  "degol2018feats",
 ];
 
 const publicationList = document.querySelector("#publication-list");
