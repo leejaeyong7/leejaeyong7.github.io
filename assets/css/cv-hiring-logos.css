@@ -77,7 +77,7 @@
   width: 48px;
   max-width: none;
   height: 48px;
-  transform: translateX(-10px);
+  transform: translate(-10px, -10px);
 }
 
 .brand-mark-meta {
