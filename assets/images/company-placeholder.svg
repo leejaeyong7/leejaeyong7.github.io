@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 120" role="img" aria-labelledby="title desc">
+  <title id="title">Company logo template</title>
+  <desc id="desc">Replace this file with the final company logo.</desc>
+  <rect x="2" y="2" width="356" height="116" rx="14" fill="#f7f7f7" stroke="#bdbdbd" stroke-width="4" stroke-dasharray="10 8"/>
+  <text x="180" y="54" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#555">LOGO TEMPLATE</text>
+  <text x="180" y="82" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#777">Replace company-placeholder.svg</text>
+</svg>

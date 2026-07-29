@@ -1,4 +1,5 @@
 let publications = [
+    'lee2026ego1k',
     'lee2024ppng',
     'wu2024monopatchnerf',
     'shlapentokhrothman2024rrr',
@@ -17,7 +18,7 @@ const createPublicationCard = async (publication) => {
     const bibtex = await (await fetch(`/assets/publications/${publication}/cite.bib`)).text();
     const rawContents = await (await fetch(`/assets/publications/${publication}/index.yaml`)).text();
     const contents = jsyaml.load(rawContents);
-    const teaser = `/assets/publications/${publication}/teaser.png`
+    const teaser = `/assets/publications/${publication}/${contents.teaser || 'teaser.png'}`
     const template = document.querySelector('#template-container > .publication-template');
     const container = template.content.cloneNode(true);
     container.tag
@@ -25,6 +26,7 @@ const createPublicationCard = async (publication) => {
     // img
     const teaserImage = container.querySelector('.publication-preview-container > img');
     teaserImage.src = teaser;
+    teaserImage.alt = `${contents.title} teaser`;
 
     // title
     const titleContainer = container.querySelector('.publication-title > a');

@@ -1,0 +1,28 @@
+title: "Ego-1K: A Large-Scale Multiview Video Dataset for Egocentric Vision"
+authors:
+- Jae Yong Lee
+- Daniel Scharstein
+- Akash Bapat
+- Hao Hu
+- Andrew Fu
+- Haoru Zhao
+- Paul Sammut
+- Xiang Li
+- Stephen Jeapes
+- Anik Gupta
+- Lior David
+- Saketh Madhuvarasu
+- Jay Girish Joshi
+- Jason Wither
+
+url: https://openaccess.thecvf.com/content/CVPR2026/html/Lee_Ego-1K_-_A_Large-Scale_Multiview_Video_Dataset_for_Egocentric_Vision_CVPR_2026_paper.html
+venue: CVPR, 2026
+oral: false
+best: false
+best_final: false
+teaser: teaser.svg
+description: A large-scale, synchronized egocentric multiview dataset and benchmark for dynamic 3D and 4D scene reconstruction.
+
+links:
+  - paper: https://arxiv.org/abs/2603.13741
+  - dataset: https://huggingface.co/datasets/facebook/ego-1k
