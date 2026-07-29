@@ -20,7 +20,7 @@ venue: CVPR, 2026
 oral: false
 best: false
 best_final: false
-teaser: teaser.svg
+teaser: teaser.png
 description: A large-scale, synchronized egocentric multiview dataset and benchmark for dynamic 3D and 4D scene reconstruction.
 
 links:

@@ -37,7 +37,7 @@ const loadPublication = async (publicationId) => {
   const imageLink = item.querySelector(".publication-image-link");
   const image = item.querySelector(".publication-image");
   imageLink.href = primaryUrl;
-  imageLink.classList.toggle("is-template", publicationId === "lee2026ego1k");
+  imageLink.classList.toggle("is-template", teaserFile.endsWith(".svg"));
   image.src = `/assets/publications/${publicationId}/${teaserFile}`;
   image.alt = `${data.title} teaser`;
   image.addEventListener("error", () => imageLink.classList.add("image-missing"));
