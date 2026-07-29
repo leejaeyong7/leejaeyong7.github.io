@@ -69,15 +69,20 @@
 }
 
 .brand-mark-luma {
+  position: relative;
   width: 27px;
   height: 27px;
+  overflow: visible;
 }
 
 .brand-mark-luma .logo-luma {
+  position: absolute;
+  top: 50%;
+  left: 50%;
   width: 48px;
   max-width: none;
   height: 48px;
-  transform: translate(-10px, -10px);
+  transform: translate(-50%, -50%);
 }
 
 .brand-mark-meta {
