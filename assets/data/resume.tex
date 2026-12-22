@@ -1,0 +1,249 @@
+% !TeX program = xelatex
+% Run twice with "xelatex resume.tex", or use "latexmk -xelatex resume.tex".
+% From the repository root, build without putting temporary files on the site:
+%   latexmk -xelatex -outdir=build assets/data/resume.tex
+%   cp build/resume.pdf assets/data/resume.pdf
+% The document is self-contained. No images, custom classes or BibTeX required.
+
+\documentclass[10pt,letterpaper]{article}
+\usepackage[letterpaper,left=40bp,right=40bp,top=39.5bp,bottom=41bp,
+            headheight=12bp,headsep=14bp,footskip=22.5bp]{geometry}
+\usepackage[no-math]{fontspec}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage[hidelinks,unicode]{hyperref}
+
+% Keep the Times-style typography and line lengths of the original Word PDF.
+\defaultfontfeatures{Ligatures=TeX}
+\IfFontExistsTF{Times New Roman}
+  {\setmainfont{Times New Roman}}
+  {\IfFontExistsTF{Liberation Serif}
+    {\setmainfont{Liberation Serif}}
+    {\setmainfont{TeX Gyre Termes}}}
+
+\newcommand{\fullName}{Jae Yong Lee}
+\newcommand{\currentRole}{Senior Perception Engineer}
+\newcommand{\employer}{NVIDIA}
+\newcommand{\personalSite}{https://jyl.kr/}
+\newcommand{\linkedIn}{https://www.linkedin.com/in/jae-yong-lee-72a8b18a/}
+\hypersetup{
+  pdftitle={\fullName\space - Resume},
+  pdfauthor={\fullName},
+  pdfsubject={\currentRole\space at \employer},
+  pdfkeywords={Autonomous driving, 3D perception, multimodal AI, neural rendering},
+  bookmarksopen=true
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\raggedright
+\raggedbottom
+\hyphenpenalty=10000
+\setlength{\emergencystretch}{1em}
+\newcommand{\bodyfont}{\fontsize{10.08bp}{11.52bp}\selectfont}
+\newcommand{\sepbar}{\enspace\textbar\enspace}
+\newcommand{\me}{\textbf{\fullName}}
+
+% The first page has a large centered name. Later pages have a running header.
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\fontsize{7bp}{8bp}\selectfont\bfseries
+  \MakeUppercase{\fullName}\sepbar\MakeUppercase{\currentRole}}
+\renewcommand{\headrulewidth}{0.3bp}
+\newcommand{\pagecount}{\fontsize{7.5bp}{9bp}\selectfont Page \thepage\ of \pageref*{LastPage}}
+\fancyfoot[R]{\pagecount}
+\fancypagestyle{firstpage}{%
+  \fancyhf{}\fancyfoot[R]{\pagecount}\renewcommand{\headrulewidth}{0pt}}
+
+\newcommand{\cvsection}[1]{%
+  \par\addvspace{6bp}%
+  \pdfbookmark[1]{#1}{#1}%
+  {\bfseries\fontsize{11.52bp}{13.2bp}\selectfont\MakeUppercase{#1}\par}%
+  \nobreak\vskip 3.1bp\hrule height 0.48bp\nobreak\vskip 4.8bp}
+\newcommand{\dated}[2]{%
+  \par\noindent\makebox[\linewidth][l]{#1\hfill\textit{#2}}\par}
+\newcommand{\role}[3]{%
+  \par\addvspace{3.5bp}%
+  \dated{\textbf{#1} \textbar{} \textbf{#2}}{#3}\nobreak}
+\newcommand{\entry}[3]{%
+  \dated{\textbf{#1} -- #2}{#3}}
+\newcommand{\skill}[2]{\par\textbf{#1}\sepbar #2\par\smallskip}
+\newlist{points}{itemize}{1}
+\setlist[points]{label={\fontsize{9.1bp}{10bp}\selectfont\textbullet},
+  leftmargin=27bp,labelwidth=5bp,labelsep=10.5bp,
+  topsep=1.7bp,itemsep=1.65bp,parsep=0pt,partopsep=0pt}
+
+\begin{document}
+\bodyfont
+\thispagestyle{firstpage}
+{\centering
+  {\fontsize{25.44bp}{27bp}\selectfont\bfseries\rule{0pt}{24.3bp}\fullName\par}
+  {\fontsize{10.08bp}{15.9bp}\selectfont\bfseries
+    AUTONOMOUS DRIVING\sepbar 3D / 4D VISION\sepbar MULTIMODAL AI\sepbar NEURAL RENDERING\par}
+  {\fontsize{9.12bp}{13.2bp}\selectfont
+    San Francisco Bay Area\sepbar
+    \href{tel:+12177789546}{+1 (217) 778-9546}\sepbar
+    \href{mailto:leejaeyong7@gmail.com}{leejaeyong7@gmail.com}\sepbar
+    \href{\personalSite}{jyl.kr}\sepbar
+    \href{\linkedIn}{LinkedIn}\par}
+  \vskip 3bp\hrule height 0.9bp
+}
+
+\cvsection{Profile}
+\textbf{\currentRole{} at \employer} working on obstacle foundation models for autonomous driving.
+Ph.D. in Computer Science from UIUC with a focus on 3D reconstruction and neural rendering.
+Core contributor to \textbf{Luma Uni-1} and first author of \textbf{Ego-1K (CVPR 2026)}.
+Shipped on-device relighting for \textbf{Apple Vision Pro}. CVPR 2022 Best Paper Finalist for DIVeR.
+
+\cvsection{Experience}
+\role{\employer}{\currentRole, Obstacle Foundation Models}{Dec 2026 -- Present}
+\begin{points}
+  \item Develop models that help autonomous vehicles detect obstacles in 3D and track their motion over time.
+\end{points}
+
+\role{Luma AI}{Research Scientist / Engineer}{Dec 2025 -- Dec 2026}
+\begin{points}
+  \item Led development of post-training datasets and recipes for image editing, multiview rendering, and
+    spatial control in \href{https://lumalabs.ai/uni-1/tech-specs}{\textbf{Uni-1}},
+    Luma's unified model for visual understanding and generation.
+  \item Built a distributed data curation system using Ray and Qwen-VL on vLLM that filtered
+    \textbf{97M} multimodal candidates into \textbf{16M} examples for supervised fine-tuning.
+  \item Owned embedding-based normalization of the training corpus. Built tools to compare representations,
+    balance the data, and filter multimodal examples.
+  \item Studied how to evaluate robot policies in simulation by reconstructing scenes and objects,
+    transferring teleoperation trajectories, and estimating physical properties.
+  \item Calibrated camera poses, robot base frames, and joint encoder offsets to improve the alignment of
+    camera overlays and the repeatability of robot trajectories.
+\end{points}
+
+\role{Meta Reality Labs}{Computer Vision Engineer}{Nov 2024 -- Dec 2025}
+\begin{points}
+  \item First author of \href{https://arxiv.org/abs/2603.13741}{\textbf{Ego-1K}} (CVPR 2026),
+    a dataset of 956 videos and 514K frames from a synchronized 12+4-camera rig.
+    Established benchmarks for stereo consistency and 4D novel view synthesis.
+  \item Built and scaled a Gaussian splatting pipeline for sensor simulation across thousands of indoor LiDAR and RGB captures.
+    Resolved reconstruction failures caused by fisheye distortion, sparse views, and calibration errors.
+  \item Led the generation of approximately \textbf{300K} synthetic examples for 3D language models using
+    VLM-guided object placement, physically based rendering, and image-based lighting.
+  \item Improved the throughput, accuracy, and completeness of dynamic multiview depth estimation with
+    multithreaded fusion and online calibration. Automated quality checks for stereo, pose, reprojection, and alignment.
+\end{points}
+
+\role{Apple}{Machine Learning Engineer, Video Computer Vision}{Feb -- Nov 2024}
+\begin{points}
+  \item Shipped relighting and illumination normalization for Persona enrollment on Apple Vision Pro.
+    Led data preparation, model design, training, evaluation, quantization analysis, and runtime optimization for visionOS.
+  \item Built a prototype that reconstructed portraits from multiple views using 3D Gaussian splatting.
+    Designed the preprocessing pipeline, model architecture, and evaluation metrics, and analyzed failure cases.
+\end{points}
+
+\role{Reconstruct Inc.}{Early / Founding Engineer, Lead Visualization \& CV Engineer}{2015 -- 2023 (intermittent)}
+\begin{points}
+  \item Built production infrastructure for large-scale capture processing on AWS, including authentication,
+    file workflows, load-balanced services, databases, and Docker deployments.
+  \item Developed web tools to visualize, annotate, measure, and edit point clouds, BIM models, meshes, and
+    360° imagery, with waypoint navigation and construction schedule alignment.
+  \item Integrated SfM, bundle adjustment, multiview stereo, and neural rendering into production.
+    Co-invented a multiview 3D measurement method granted as U.S. Patent 12,597,201.
+\end{points}
+
+\cvsection{Research Internships}
+{\fontsize{9.6bp}{12.4bp}\selectfont
+\entry{Meta Reality Labs Research}{In-hand object tracking and dense 3D reconstruction}{Summer 2022}
+\entry{Amazon Go}{Sparse-view 3D reconstruction}{Summer 2021}
+\entry{Microsoft Research / HoloLens}{Learned SfM features and semantic correspondence}{Summers 2019 \& 2020}
+}
+
+\cvsection{Education}
+{\fontsize{9.6bp}{12.4bp}\selectfont
+\role{University of Illinois Urbana-Champaign}{Ph.D., Computer Science}{2018 -- 2024}
+\textbf{Thesis}\enspace Toward Robust and Efficient 3D Reconstruction\sepbar
+\textbf{Advisor}\enspace Prof. Derek Hoiem\par
+\role{University of Illinois Urbana-Champaign}{B.S., Computer Engineering}{2010 -- 2016}
+}
+
+\newpage
+\cvsection{Doctoral Research}
+\begin{points}
+  \item Built research systems for photorealistic view synthesis, neural rendering, and sparse-view 3D reconstruction,
+    from data and model design through quantitative evaluation and C++/CUDA optimization.
+  \item Co-developed \textbf{DIVeR} (CVPR 2022 Oral, Best Paper Finalist), a real-time neural radiance field
+    renderer. Created \textbf{Plenoptic~PNG} (3DV 2025), a neural scene representation that renders in real time
+    and occupies approximately 150 KB.
+  \item Developed \textbf{PatchMatch-RL} (ICCV 2021 Oral) to jointly estimate depth, surface normals, and visibility.
+    Co-developed \textbf{MonoPatchNeRF} for geometry-aware sparse-view reconstruction.
+\end{points}
+
+\cvsection{Selected Publications}
+\begin{points}
+  \item \me{} et al. \href{https://arxiv.org/abs/2603.13741}{\textbf{Ego-1K}: A Large-Scale Multiview Video Dataset
+    for Egocentric Vision}. \textit{CVPR 2026} (first author).
+  \item \me, Yuqun Wu, Chuhang Zou, Derek Hoiem, and Shenlong Wang.
+    \href{https://arxiv.org/abs/2409.15689}{\textbf{Plenoptic PNG}: Real-Time Neural Radiance Fields in 150 KB}.
+    \textit{3DV 2025}.
+  \item Yuqun Wu*, \me*, Chuhang Zou, Shenlong Wang, and Derek Hoiem.
+    \href{https://arxiv.org/abs/2404.08252}{\textbf{MonoPatchNeRF}: Improving Neural Radiance Fields with
+    Patch-based Monocular Guidance}. \textit{3DV 2025} (co-first author).
+  \item Liwen Wu, \me, Anand Bhattad, Yu-Xiong Wang, and David A. Forsyth.
+    \href{https://arxiv.org/abs/2111.10427}{\textbf{DIVeR}: Real-Time and Accurate Neural Radiance Fields
+    with Deterministic Integration for Volume Rendering}. \textit{CVPR 2022 Oral}, Best Paper Finalist.
+  \item \me, Joseph DeGol, Chuhang Zou, and Derek Hoiem.
+    \href{https://arxiv.org/abs/2108.08943}{\textbf{PatchMatch-RL}: Deep MVS with Pixelwise Depth, Normal, and
+    Visibility}. \textit{ICCV 2021 Oral} (first author).
+  \item \me, Joseph DeGol, Victor Fragoso, and Sudipta N. Sinha.
+    \href{https://openaccess.thecvf.com/content/CVPR2021/papers/Lee_PatchMatch-Based_Neighborhood_Consensus_for_Semantic_Correspondence_CVPR_2021_paper.pdf}{\textbf{PatchMatch-Based Neighborhood Consensus}
+    for Semantic Correspondence}. \textit{CVPR 2021} (first author).
+  \item Michal Shlapentokh-Rothman et al., including \me.
+    \href{https://openaccess.thecvf.com/content/CVPR2024/papers/Shlapentokh-Rothman_Region-Based_Representations_Revisited_CVPR_2024_paper.pdf}{\textbf{Region-Based Representations Revisited}}.
+    \textit{CVPR 2024}.
+  \item Jacob J. Lin, \me, and Mani Golparvar-Fard.
+    \href{https://doi.org/10.1061/9780784482438.021}{\textbf{Exploring the Potential of Image-Based 3D Geometry
+    and Appearance Reasoning for Automated Construction Progress Monitoring}}.
+    \textit{Computing in Civil Engineering 2019}.
+  \item Joseph DeGol, \me, Rajbir Kataria, Daniel Yuan, Timothy Bretl, and Derek Hoiem.
+    \href{https://www.josephdegol.com/docs/SfMSim_3DV18_Paper.pdf}{\textbf{FEATS}: Synthetic Feature Tracks for
+    Structure from Motion Evaluation}. \textit{3DV 2018}.
+\end{points}
+
+\cvsection{Preprints / Technical Reports}
+\begin{points}
+  \item \me, Chuhang Zou, and Derek Hoiem.
+    \href{https://arxiv.org/abs/2210.07582}{\textbf{Deep PatchMatch MVS with Learned Patch Coplanarity,
+    Geometric Consistency and Adaptive Pixel Sampling}}. arXiv, 2022.
+  \item \me, Yuqun Wu, Chuhang Zou, Shenlong Wang, and Derek Hoiem.
+    \href{https://arxiv.org/abs/2212.00914}{\textbf{QFF: Quantized Fourier Features for Neural Field Representations}}.
+    arXiv, 2022.
+  \item Yuqun Wu*, \me*, and Derek Hoiem.
+    \href{https://arxiv.org/abs/2212.00987}{\textbf{Sparse SPN: Depth Completion from Sparse Keypoints}}. arXiv, 2022.
+\end{points}
+
+\cvsection{Patents}
+\begin{points}
+  \item \href{https://patents.google.com/patent/US12597201B2/en}{\textbf{U.S. 12,597,201, Interactive Method and System
+    for Displaying Measurements of Objects and Surfaces Using Co-Registered Images and 3D Points}}.
+    Reconstruct, granted 2026.
+  \item \href{https://patents.google.com/patent/US12154312B2/en}{\textbf{U.S. 12,154,312, Pixel Correspondence
+    via Patch-Based Neighborhood Consensus}}. Microsoft, granted 2024.
+\end{points}
+
+\cvsection{Technical Skills}
+\skill{Generative AI / Rendering}{Image and video synthesis and editing, relighting, novel view synthesis, neural rendering,
+  diffusion, flow matching, multiview generation, and spatial control}
+\skill{3D Vision / Physical AI}{3D obstacle perception, real-to-sim, robot and camera calibration, SfM, bundle adjustment,
+  MVS, stereo, SLAM, NeRF, 3D Gaussian splatting, and 3D/4D reconstruction}
+\skill{Systems}{Python, C/C++, CUDA, PyTorch, Ray, vLLM, OpenGL/WebGL, DDP, FSDP, TP, CP, quantization, runtime profiling}
+\skill{Infrastructure}{AWS, GCP, Docker, distributed model serving and training, backend services, interactive 3D web systems}
+
+\cvsection{Service \& Recognition}
+\begin{points}
+  \item \textbf{CVPR 2022 Best Paper Finalist} for DIVeR. Oral presentations at CVPR 2022 (DIVeR) and ICCV 2021 (PatchMatch-RL).
+  \item Completed \textbf{33} peer reviews across AAAI, CVPR, ECCV, ICLR, 3DV, IJCV, CVIU, NeurIPS, and related venues.
+  \item Teaching Assistant, UIUC Computational Photography (CS 445), Fall 2019.
+    Best Vocal Presentation Award, Promoting Undergraduate Research, 2014.
+\end{points}
+
+\cvsection{Additional Experience}
+\entry{Citi-Polymer}{Contract Full-Stack and 3D Computer Vision Engineer, Seoul}{2017 -- 2018}
+\entry{Republic of Korea Air Force}{Staff Sergeant, mandatory military service}{2011 -- 2013}
+\end{document}
