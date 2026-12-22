@@ -79,6 +79,8 @@ img {
   top: 0;
   align-self: start;
   min-height: 100vh;
+  max-height: 100vh;
+  overflow-y: auto;
   padding: 54px 28px 45px 0;
   border-right: 1px solid var(--line);
 }
@@ -208,6 +210,7 @@ main {
 .overview h2 {
   max-width: 720px;
   margin: 0;
+  text-wrap: balance;
   font-size: clamp(2.25rem, 5vw, 3.65rem);
   font-weight: 560;
   letter-spacing: -0.05em;
@@ -221,27 +224,8 @@ main {
   font-size: 1.02rem;
 }
 
-.overview-notes {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 22px;
-  margin-top: 30px;
-  padding-top: 20px;
-  border-top: 1px solid var(--line);
-}
-
-.overview-notes p {
-  margin: 0;
-  color: var(--secondary);
-  font-size: 0.8rem;
-}
-
-.overview-notes strong {
-  display: block;
-  margin-bottom: 3px;
-  color: var(--foreground);
-  font-size: 0.7rem;
-  text-transform: uppercase;
+.overview-text + .overview-text {
+  margin-top: 14px;
 }
 
 .content-heading {
@@ -552,6 +536,8 @@ main {
     grid-template-columns: 105px minmax(0, 1fr);
     gap: 22px;
     min-height: auto;
+    max-height: none;
+    overflow: visible;
     padding: 32px 0;
     border-right: 0;
     border-bottom: 1px solid var(--line);
@@ -602,7 +588,6 @@ main {
     padding-top: 0;
   }
 
-  .overview-notes,
   .contribution,
   .scope-list > div,
   .experience-list article {
