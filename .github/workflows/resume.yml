@@ -33,7 +33,8 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            texlive-xetex texlive-latex-extra fonts-liberation poppler-utils
+            texlive-xetex texlive-latex-extra texlive-fonts-recommended \
+            fonts-liberation poppler-utils
 
       - name: Compile and validate the resume
         shell: bash
