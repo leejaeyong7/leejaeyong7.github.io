@@ -1,0 +1,96 @@
+name: Build and publish resume
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - assets/data/resume.tex
+      - .github/workflows/resume.yml
+  workflow_dispatch:
+
+# The compiled PDF lives in main, which is also the Pages source.
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: resume-main
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Install XeLaTeX and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            texlive-xetex texlive-latex-extra fonts-liberation poppler-utils
+
+      - name: Compile and validate the resume
+        shell: bash
+        run: |
+          # Use the source timestamp for the PDF metadata and the visible month.
+          epoch=$(git log -1 --format=%ct -- assets/data/resume.tex)
+          export SOURCE_DATE_EPOCH="$epoch" FORCE_SOURCE_DATE=1
+          mkdir -p "$RUNNER_TEMP/resume"
+          cp assets/data/resume.tex "$RUNNER_TEMP/resume/"
+          cd "$RUNNER_TEMP/resume"
+          for pass in 1 2; do
+            xelatex -no-shell-escape -interaction=nonstopmode -halt-on-error -file-line-error resume.tex
+          done
+          pdfinfo resume.pdf
+          pdftotext resume.pdf resume.txt
+          grep -q '[[:alnum:]]' resume.txt
+          TZ=America/Los_Angeles LC_ALL=C date -d "@$epoch" '+%b %Y' > month.txt
+
+      - name: Update PDF and homepage together
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          gh auth setup-git
+          git fetch origin main
+          # Incorporate unrelated pushes but never publish an outdated resume.
+          if ! git diff --quiet HEAD origin/main -- assets/data/resume.tex .github/workflows/resume.yml; then
+            echo "A newer build will publish the updated source."
+            exit 0
+          fi
+          git merge --ff-only origin/main
+          cp "$RUNNER_TEMP/resume/resume.pdf" assets/data/resume.pdf
+          python3 - <<'PY'
+          import hashlib
+          import os
+          import re
+          from pathlib import Path
+
+          month = (Path(os.environ["RUNNER_TEMP"]) / "resume/month.txt").read_text().strip()
+          version = hashlib.sha256(Path("assets/data/resume.pdf").read_bytes()).hexdigest()[:12]
+          page = Path("index.html")
+          html, count = re.subn(
+              r'href="/assets/data/resume\.pdf(?:\?v=[^"]*)?">[^<]*</a>',
+              f'href="/assets/data/resume.pdf?v={version}">Résumé · {month}</a>',
+              page.read_text(encoding="utf-8"),
+          )
+          if count != 1:
+              raise SystemExit("Expected exactly one resume link in index.html")
+          page.write_text(html, encoding="utf-8")
+          PY
+          git add -- assets/data/resume.pdf index.html
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m "Refresh the compiled resume and homepage link"
+            git push origin HEAD:main
+          fi
+          # GITHUB_TOKEN pushes do not trigger branch-based Pages builds.
+          # Request one even on a retry after a successful push.
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
